@@ -13,3 +13,11 @@ frontend/dist/
 .DS_Store
 Thumbs.db
 
+# Notebook outputs / model artifacts
+.notebooks-venv/
+.ipynb_checkpoints/
+models/*/
+!models/.gitkeep
+data/.cache/
+~/.cache/huggingface/
+
