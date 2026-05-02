@@ -2,6 +2,24 @@
 
 MindCare is a production-ready prototype web platform for emotional support conversations, mood tracking, guided mental wellness exercises, and crisis escalation support.
 
+## Evaluation
+
+The mood classifier was evaluated on a 540-row balanced 6-class test split
+built from `dair-ai/emotion`, `go_emotions`, and `tweet_eval/emotion`. Three
+classifiers were scored end-to-end; full methodology, per-class F1, confusion
+matrices, and limitations are in [`EVALUATION.md`](EVALUATION.md).
+
+| classifier | macro-F1 | accuracy |
+|---|---|---|
+| keyword rules (current production) | 0.225 | 0.270 |
+| zero-shot DistilBERT (`bhadresh-savani/distilbert-base-uncased-emotion`) | 0.460 | 0.563 |
+| **fine-tuned DistilBERT** (this repo, 3 epochs on 2,520 train rows) | **0.709** | **0.711** |
+
+Random-guess baseline for 6 balanced classes is 0.167. The fine-tuned model is
+~4.3× random and ~1.5× the zero-shot baseline. Best checkpoint is in
+`models/mood_classifier_finetuned/`. Reproducible from `notebooks/01_…` →
+`notebooks/04_comparison.ipynb`.
+
 ## 1) Project Architecture
 
 ```text

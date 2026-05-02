@@ -1,4 +1,7 @@
+import os
+
 from flask import Flask, jsonify, request
+from flask_cors import CORS
 
 from app.api.deps import get_chat_service, get_dashboard_service
 from app.core.config import get_settings
@@ -10,6 +13,11 @@ settings = get_settings()
 
 def create_app() -> Flask:
     app = Flask(__name__)
+    CORS(
+        app,
+        resources={r"/api/*": {"origins": ["http://localhost:3000", "http://localhost:5173"]}},
+        supports_credentials=True,
+    )
     Base.metadata.create_all(bind=engine)
 
     @app.get(f"{settings.api_prefix}/health")
@@ -83,5 +91,5 @@ def create_app() -> Flask:
 app = create_app()
 
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=5000, debug=False)
+    app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 5001)), debug=False)
 
